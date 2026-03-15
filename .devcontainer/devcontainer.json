@@ -31,7 +31,8 @@
         "golang.go",
         "ms-python.python",
         "dbaeumer.vscode-eslint",
-        "esbenp.prettier-vscode"
+        "esbenp.prettier-vscode",
+        "doonfrs.terminal-paste-image"
       ]
     }
   },
