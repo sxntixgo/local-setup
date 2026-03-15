@@ -65,14 +65,14 @@ error_symbol = "[❯](red)"
 
 [directory]
 style = "blue"
-format = "[$path]($style) "
-truncation_length = 4
-truncate_to_repo = true
+format = "[📂 $path]($style) "
+truncation_length = 0
+truncate_to_repo = false
 read_only = " "
 read_only_style = "red"
 
 [git_branch]
-symbol = " "
+symbol = "🌿 "
 style = "mauve"
 format = "[$symbol$branch]($style) "
 
