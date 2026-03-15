@@ -1,0 +1,47 @@
+[
+  // ==========================================================================
+  // Terminal Toggle - Double Home key
+  // ==========================================================================
+  {
+    "key": "home home",
+    "command": "workbench.action.terminal.toggleTerminal"
+  },
+
+  // ==========================================================================
+  // Terminal Newline - Shift+Enter inserts newline (like Option+Enter)
+  // ==========================================================================
+  {
+    "key": "shift+enter",
+    "command": "workbench.action.terminal.sendSequence",
+    "args": { "text": "\n" },
+    "when": "terminalFocus && !terminalTextSelected"
+  },
+
+  // ==========================================================================
+  // Terminal Navigation
+  // ==========================================================================
+  {
+    "key": "cmd+\\",
+    "command": "workbench.action.terminal.split",
+    "when": "terminalFocus"
+  },
+  {
+    "key": "cmd+shift+]",
+    "command": "workbench.action.terminal.focusNextPane",
+    "when": "terminalFocus"
+  },
+  {
+    "key": "cmd+shift+[",
+    "command": "workbench.action.terminal.focusPreviousPane",
+    "when": "terminalFocus"
+  },
+
+  // ==========================================================================
+  // Quick Terminal Kill
+  // ==========================================================================
+  {
+    "key": "cmd+w",
+    "command": "workbench.action.terminal.kill",
+    "when": "terminalFocus"
+  }
+]

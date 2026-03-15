@@ -1,0 +1,40 @@
+{
+  "name": "Isolated Dev Environment",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "mounts": [
+    "source=/Users/santiago/Documents/Dev/container-work,target=/workspace,type=bind"
+  ],
+  "workspaceFolder": "/workspace",
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
+        "editor.fontFamily": "JetBrainsMono Nerd Font, monospace",
+        "editor.fontSize": 14,
+        "workbench.colorTheme": "Catppuccin Mocha",
+        "terminal.integrated.defaultLocation": "editor",
+        "workbench.panel.defaultLocation": "right",
+        "workbench.colorCustomizations": {
+          "terminal.border": "#cba6f7"
+        },
+        "github.copilot.enable": {
+          "*": false
+        }
+      },
+      "extensions": [
+        "catppuccin.catppuccin-vsc",
+        "catppuccin.catppuccin-vsc-icons",
+        "golang.go",
+        "ms-python.python",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+  "postCreateCommand": "echo 'Dev container ready!'",
+  "features": {}
+}

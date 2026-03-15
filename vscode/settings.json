@@ -1,0 +1,95 @@
+{
+  // ==========================================================================
+  // Theme & Appearance
+  // ==========================================================================
+  "workbench.colorTheme": "Catppuccin Mocha",
+  "workbench.iconTheme": "catppuccin-mocha",
+  "workbench.productIconTheme": "catppuccin-mocha",
+
+  // ==========================================================================
+  // Font Configuration
+  // ==========================================================================
+  "editor.fontFamily": "JetBrainsMono Nerd Font, monospace",
+  "editor.fontSize": 14,
+  "editor.fontLigatures": true,
+  "editor.fontWeight": "400",
+  "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
+  "terminal.integrated.fontSize": 14,
+
+  // ==========================================================================
+  // Editor Settings
+  // ==========================================================================
+  "editor.lineNumbers": "on",
+  "editor.minimap.enabled": false,
+  "editor.wordWrap": "off",
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.renderWhitespace": "selection",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.smoothScrolling": true,
+
+  // ==========================================================================
+  // Terminal Configuration
+  // ==========================================================================
+  // Terminal opens in right panel (editor area), not bottom
+  "terminal.integrated.defaultLocation": "editor",
+  "workbench.panel.defaultLocation": "right",
+
+  // Default shell
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.defaultProfile.linux": "zsh",
+
+  // ==========================================================================
+  // Terminal Border - Visible separator between split terminals
+  // ==========================================================================
+  "workbench.colorCustomizations": {
+    "terminal.border": "#cba6f7",
+    "panel.border": "#cba6f7",
+    "terminalStickyScroll.border": "#cba6f7"
+  },
+
+  // ==========================================================================
+  // Copilot - Disabled
+  // ==========================================================================
+  "github.copilot.enable": {
+    "*": false
+  },
+  "github.copilot.editor.enableAutoCompletions": false,
+
+  // ==========================================================================
+  // Files & Formatting
+  // ==========================================================================
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+
+  // ==========================================================================
+  // Search
+  // ==========================================================================
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/*.code-search": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.git": true
+  },
+
+  // ==========================================================================
+  // Workbench
+  // ==========================================================================
+  "workbench.startupEditor": "none",
+  "workbench.editor.enablePreview": true,
+  "workbench.sideBar.location": "left",
+  "workbench.tree.indent": 16,
+
+  // ==========================================================================
+  // Telemetry - Disabled
+  // ==========================================================================
+  "telemetry.telemetryLevel": "off"
+}
