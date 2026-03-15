@@ -1,10 +1,8 @@
 # Starship Prompt Configuration - Catppuccin Mocha Theme
+# Based on 1amSimp1e prompt style
 # https://starship.rs/config/
 
-# Timeout for commands (ms)
 command_timeout = 1000
-
-# Insert blank line between prompts
 add_newline = true
 
 # =============================================================================
@@ -14,11 +12,7 @@ format = """
 $directory\
 $git_branch\
 $git_status\
-$nodejs\
-$python\
-$golang\
-$rust\
-$docker_context\
+$fill\
 $cmd_duration\
 $line_break\
 $character"""
@@ -60,75 +54,65 @@ crust = "#11111b"
 # Components
 # =============================================================================
 [character]
-success_symbol = "[❯](green)"
-error_symbol = "[❯](red)"
+success_symbol = "[ ](blue bold)"
+error_symbol = "[ ](red bold)"
 
 [directory]
-style = "blue"
-format = "[📂 $path]($style) "
-truncation_length = 0
+format = "[](fg:surface0 bg:none)[$path]($style)[█](fg:surface0 bg:surface0)[](fg:blue bg:surface0)[ ](fg:surface0 bg:blue)[](fg:blue bg:none) "
+style = "fg:text bg:surface0 bold"
+truncation_length = 3
 truncate_to_repo = false
 read_only = " "
 read_only_style = "red"
 
+[fill]
+symbol = ' '
+
 [git_branch]
-symbol = "🌿 "
-style = "mauve"
-format = "[$symbol$branch]($style) "
+symbol = " "
+format = "[](fg:surface0 bg:none)[$branch]($style)[](fg:surface0 bg:surface0)[](fg:green bg:surface0)[](fg:surface0 bg:green)[](fg:green bg:none) "
+style = "fg:text bg:surface0"
 
 [git_status]
-style = "maroon"
-format = '([$all_status$ahead_behind]($style) )'
-ahead = "⇡${count}"
-behind = "⇣${count}"
-diverged = "⇕⇡${ahead_count}⇣${behind_count}"
-conflicted = "="
-untracked = "?"
-stashed = "$"
-modified = "!"
-staged = "+"
-renamed = "»"
-deleted = "✘"
+format = '([](fg:surface0 bg:none)[$all_status$ahead_behind]($style)[](fg:surface0 bg:surface0)[](fg:blue bg:surface0)[ ](fg:surface0 bg:blue)[](fg:blue bg:none) )'
+style = "fg:text bg:surface0"
+ahead = "\u21e1${count}"
+behind = "\u21e3${count}"
+diverged = "\u21d5\u21e1${ahead_count}\u21e3${behind_count}"
+up_to_date = " 󰄸 "
+conflicted = "=${count}"
+untracked = "?${count}"
+stashed = "*${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "\u00bb${count}"
+deleted = " ${count}"
 
-[nodejs]
-symbol = " "
+[git_commit]
+format = "[\\($hash\\)]($style) [\\($tag\\)]($style)"
 style = "green"
-format = "[$symbol$version]($style) "
-detect_files = ["package.json", ".node-version"]
-detect_folders = ["node_modules"]
 
-[python]
-symbol = " "
+[git_state]
+rebase = "REBASING"
+merge = "MERGING"
+revert = "REVERTING"
+cherry_pick = "CHERRY-PICKING"
+bisect = "BISECTING"
+am = "AM"
+am_or_rebase = "AM/REBASE"
 style = "yellow"
-format = '[${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
-detect_files = ["requirements.txt", "pyproject.toml", "setup.py", "Pipfile"]
-
-[golang]
-symbol = " "
-style = "sky"
-format = "[$symbol$version]($style) "
-
-[rust]
-symbol = " "
-style = "peach"
-format = "[$symbol$version]($style) "
-
-[docker_context]
-symbol = " "
-style = "sapphire"
-format = "[$symbol$context]($style) "
-only_with_files = true
+format = '\\([$state( $progress_current/$progress_total)]($style)\\) '
 
 [cmd_duration]
-min_time = 2000
-style = "overlay1"
-format = "[󰔛 $duration]($style) "
-show_milliseconds = false
+min_time = 1
+format = "[](fg:surface0 bg:none)[$duration]($style)[](fg:surface0 bg:surface0)[](fg:mauve bg:surface0)[󱑂 ](fg:surface0 bg:mauve)[](fg:mauve bg:none)"
+disabled = false
+style = "fg:text bg:surface0 bold"
 
 [line_break]
 disabled = false
 
-# Disabled modules (uncomment to enable)
+# Disabled modules
 [aws]
 disabled = true
 

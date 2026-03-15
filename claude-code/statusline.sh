@@ -1,8 +1,21 @@
 #!/usr/bin/env bash
 # Claude Code status line script
 # Reads JSON from stdin and prints a formatted status line
+# Uses pill-shaped segments matching Starship prompt style
 
 input=$(cat)
+
+# Powerline rounded glyphs
+LEFT=$'\ue0b6'   #
+RIGHT=$'\ue0b4'  #
+
+# Nerd Font icons
+BRANCH_ICON=$'\ue725'
+MODEL_ICON=$'\uf2db'
+TOKEN_ICON=$'\ueb91'
+COST_ICON=$'\uf155'
+DIR_ICON=$'\uf07b'
+TIME_ICON=$'\uf017'
 
 # --- Git branch ---
 cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // empty')
@@ -48,22 +61,22 @@ display_dir="${cwd/#$home_dir/\~}"
 # --- Timestamp ---
 timestamp=$(date +%H:%M:%S)
 
-# --- Assemble status line ---
+# --- Assemble pill segments ---
 parts=()
-[ -n "$branch" ] && parts+=(" $branch")
-parts+=(" $model")
-parts+=(" ${token_fmt} tokens")
-parts+=(" ${cost_fmt}")
-parts+=(" ${display_dir}")
-parts+=(" ${timestamp}")
+[ -n "$branch" ] && parts+=("${BRANCH_ICON} ${branch}")
+parts+=("${MODEL_ICON} ${model}")
+parts+=("${TOKEN_ICON} ${token_fmt}")
+parts+=("${COST_ICON} ${cost_fmt}")
+parts+=("${DIR_ICON} ${display_dir}")
+parts+=("${TIME_ICON} ${timestamp}")
 
-# Join with separator
+# Join with pill separators
 status=""
 for part in "${parts[@]}"; do
   if [ -z "$status" ]; then
-    status="$part"
+    status="${LEFT} ${part} ${RIGHT}"
   else
-    status="$status  |$part"
+    status="${status} ${LEFT} ${part} ${RIGHT}"
   fi
 done
 
