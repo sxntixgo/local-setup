@@ -70,6 +70,10 @@ COPY --chown=vscode:vscode vim/.vimrc /home/vscode/.vimrc
 RUN mkdir -p /home/vscode/.claude
 COPY --chown=vscode:vscode claude-code/settings.json /home/vscode/.claude/settings.json
 COPY --chown=vscode:vscode claude-code/statusline.sh /home/vscode/.claude/statusline.sh
+COPY --chown=vscode:vscode claude-code/keybindings.json /home/vscode/.claude/keybindings.json
+
+# Install Claude Code (standalone binary, not npm)
+RUN curl -fsSL https://claude.ai/install.sh | bash
 
 # Set Go path for vscode user
 RUN echo 'export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin' >> /home/vscode/.zshrc \
