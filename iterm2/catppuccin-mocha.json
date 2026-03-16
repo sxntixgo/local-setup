@@ -5,8 +5,8 @@
       "Guid": "catppuccin-mocha-profile",
       "Dynamic Profile Parent Name": "Default",
 
-      "Normal Font": "JetBrainsMonoNFM-Regular 14",
-      "Non Ascii Font": "JetBrainsMonoNFM-Regular 14",
+      "Normal Font": "JetBrainsMonoNLNFP-Regular 14",
+      "Non Ascii Font": "JetBrainsMonoNLNFP-Regular 14",
       "Use Non-ASCII Font": false,
       "Horizontal Spacing": 1,
       "Vertical Spacing": 1.1,
@@ -139,6 +139,11 @@
         "Blue Component": 0.9803921568627451
       },
 
+      "Session Close Mode": 0,
+      "Close Sessions On End": true,
+      "ASCII Anti Aliased": true,
+      "Non-ASCII Anti Aliased": true,
+      "Draw Powerline Glyphs": true,
       "Minimum Contrast": 0,
       "Transparency": 0,
       "Blur": false
