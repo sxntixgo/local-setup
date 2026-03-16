@@ -1,24 +1,26 @@
 #!/usr/bin/env bash
 # Claude Code status line script
 # Reads JSON from stdin and prints a formatted status line
-# Uses pill-shaped segments matching Starship prompt style
 
 input=$(cat)
 
-# Powerline rounded glyphs
-LEFT=$'\ue0b6'   #
-RIGHT=$'\ue0b4'  #
+# Catppuccin Mocha ANSI colors
+BLUE='\033[38;2;137;180;250m'
+GREEN='\033[38;2;166;227;161m'
+MAUVE='\033[38;2;203;166;247m'
+YELLOW='\033[38;2;249;226;175m'
+PEACH='\033[38;2;250;179;135m'
+TEAL='\033[38;2;148;226;213m'
+TEXT='\033[38;2;205;214;244m'
+OVERLAY='\033[38;2;108;112;134m'
+RESET='\033[0m'
 
-# Nerd Font icons
-BRANCH_ICON=$'\ue725'
-MODEL_ICON=$'\uf2db'
-TOKEN_ICON=$'\ueb91'
-COST_ICON=$'\uf155'
-DIR_ICON=$'\uf07b'
-TIME_ICON=$'\uf017'
+# --- Working directory ---
+cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // empty')
+home_dir="$HOME"
+display_dir="${cwd/#$home_dir/~}"
 
 # --- Git branch ---
-cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // empty')
 branch=""
 if [ -n "$cwd" ]; then
   branch=$(git -C "$cwd" --no-optional-locks symbolic-ref --short HEAD 2>/dev/null)
@@ -50,34 +52,37 @@ else
   token_fmt="${total_tokens}"
 fi
 
-# --- Cost (from Claude Code's actual session cost) ---
+# --- Context usage ---
+ctx_used=$(echo "$input" | jq -r '.context_window.used_percentage // 0')
+if [ "$ctx_used" = "null" ] || [ -z "$ctx_used" ]; then
+  ctx_used="0"
+fi
+
+# Color context usage based on percentage
+if [ "$ctx_used" -ge 80 ] 2>/dev/null; then
+  CTX_COLOR="$PEACH"
+elif [ "$ctx_used" -ge 50 ] 2>/dev/null; then
+  CTX_COLOR="$YELLOW"
+else
+  CTX_COLOR="$GREEN"
+fi
+
+# --- Cost ---
 cost=$(echo "$input" | jq -r '.cost.total_cost_usd // 0')
 cost_fmt=$(awk "BEGIN { printf \"\$%.4f\", $cost }")
-
-# --- Working directory ---
-home_dir="$HOME"
-display_dir="${cwd/#$home_dir/\~}"
 
 # --- Timestamp ---
 timestamp=$(date +%H:%M:%S)
 
-# --- Assemble pill segments ---
-parts=()
-[ -n "$branch" ] && parts+=("${BRANCH_ICON} ${branch}")
-parts+=("${MODEL_ICON} ${model}")
-parts+=("${TOKEN_ICON} ${token_fmt}")
-parts+=("${COST_ICON} ${cost_fmt}")
-parts+=("${DIR_ICON} ${display_dir}")
-parts+=("${TIME_ICON} ${timestamp}")
-
-# Join with pill separators
+# --- Assemble status line ---
+# Order: folder, branch, model, context usage, token usage, cost, time
 status=""
-for part in "${parts[@]}"; do
-  if [ -z "$status" ]; then
-    status="${LEFT} ${part} ${RIGHT}"
-  else
-    status="${status} ${LEFT} ${part} ${RIGHT}"
-  fi
-done
+status+="${BLUE}${display_dir}${RESET}"
+[ -n "$branch" ] && status+=" ${OVERLAY}|${RESET} ${GREEN}${branch}${RESET}"
+status+=" ${OVERLAY}|${RESET} ${MAUVE}${model}${RESET}"
+status+=" ${OVERLAY}|${RESET} ${CTX_COLOR}${ctx_used}% ctx${RESET}"
+status+=" ${OVERLAY}|${RESET} ${YELLOW}${token_fmt} tokens${RESET}"
+status+=" ${OVERLAY}|${RESET} ${PEACH}${cost_fmt}${RESET}"
+status+=" ${OVERLAY}|${RESET} ${TEAL}${timestamp}${RESET}"
 
-printf "%s\n" "$status"
+printf '%b\n' "$status"

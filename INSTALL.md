@@ -2,6 +2,14 @@
 
 Instructions for applying each config outside the dev container (e.g., on a fresh Mac).
 
+## Font
+
+```bash
+brew install --cask font-jetbrains-mono-nerd-font
+```
+
+Required by Ghostty, iTerm2, VS Code, and Vim configs.
+
 ## Zsh
 
 ```bash
@@ -35,6 +43,7 @@ cp ghostty/config ~/.config/ghostty/config
 1. Open iTerm2 > Settings > Profiles
 2. Click "Other Actions" > "Import JSON Profiles"
 3. Select `iterm2/catppuccin-mocha.json`
+4. Click "Other Actions" > "Set as Default"
 
 ## VS Code
 

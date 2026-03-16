@@ -104,7 +104,7 @@ elif command -v batcat &> /dev/null; then
 fi
 
 # Claude Code
-alias claude="$HOME/.claude/local/claude"
+alias claude="$HOME/.local/bin/claude"
 
 # =============================================================================
 # Plugins (loaded via Homebrew on macOS, apt on Linux)
