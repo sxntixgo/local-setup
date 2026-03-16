@@ -34,8 +34,8 @@
   // ==========================================================================
   // Terminal Configuration
   // ==========================================================================
-  // Terminal opens in right panel (editor area), not bottom
-  "terminal.integrated.defaultLocation": "editor",
+  // Terminal opens in the right side panel
+  "terminal.integrated.defaultLocation": "view",
   "workbench.panel.defaultLocation": "right",
 
   // Default shell
@@ -58,6 +58,8 @@
     "*": false
   },
   "github.copilot.editor.enableAutoCompletions": false,
+  "github.copilot.chat.enabled": false,
+  "chat.commandCenter.enabled": false,
 
   // ==========================================================================
   // Files & Formatting

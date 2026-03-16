@@ -1,41 +1,13 @@
 {
-  "name": "Isolated Dev Environment",
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
+  "name": "Claude Code",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "workspaceFolder": "/workspaces/repositories",
+  "workspaceMount": "source=${localWorkspaceFolder}/repositories,target=/workspaces/repositories,type=bind,consistency=cached",
   "mounts": [
-    "source=/Users/santiago/Documents/Dev/container-work,target=/workspace,type=bind"
+    "source=/Users/santiago/Documents/Dev/local-setup,target=/tmp/local-setup,type=bind,readonly"
   ],
-  "workspaceFolder": "/workspace",
-  "remoteUser": "vscode",
-  "customizations": {
-    "vscode": {
-      "settings": {
-        "terminal.integrated.defaultProfile.linux": "zsh",
-        "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
-        "editor.fontFamily": "JetBrainsMono Nerd Font, monospace",
-        "editor.fontSize": 14,
-        "workbench.colorTheme": "Catppuccin Mocha",
-        "terminal.integrated.defaultLocation": "editor",
-        "workbench.panel.defaultLocation": "right",
-        "workbench.colorCustomizations": {
-          "terminal.border": "#cba6f7"
-        },
-        "github.copilot.enable": {
-          "*": false
-        }
-      },
-      "extensions": [
-        "catppuccin.catppuccin-vsc",
-        "catppuccin.catppuccin-vsc-icons",
-        "golang.go",
-        "ms-python.python",
-        "dbaeumer.vscode-eslint",
-        "esbenp.prettier-vscode",
-        "doonfrs.terminal-paste-image"
-      ]
-    }
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  "postCreateCommand": "echo 'Dev container ready!'",
-  "features": {}
+  "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash && sudo apt-get update && sudo apt-get install -y zsh-autosuggestions zsh-syntax-highlighting fontconfig && curl -sS https://starship.rs/install.sh | sh -s -- -y && sudo mkdir -p /usr/share/fonts/jetbrains-mono && curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/download/v3.1.1/JetBrainsMono.tar.xz | sudo tar -xJf - -C /usr/share/fonts/jetbrains-mono && sudo fc-cache -fv && cp /tmp/local-setup/zsh/.zshrc ~/.zshrc && mkdir -p ~/.config && cp /tmp/local-setup/starship/starship.toml ~/.config/starship.toml && cp /tmp/local-setup/vim/.vimrc ~/.vimrc && mkdir -p ~/.claude && cp /tmp/local-setup/claude-code/settings.json ~/.claude/settings.json && cp /tmp/local-setup/claude-code/statusline.sh ~/.claude/statusline.sh && cp /tmp/local-setup/claude-code/keybindings.json ~/.claude/keybindings.json"
 }
