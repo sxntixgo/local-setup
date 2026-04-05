@@ -1,0 +1,123 @@
+# Starship Prompt Configuration - Catppuccin Mocha Theme
+# Based on 1amSimp1e prompt style
+# https://starship.rs/config/
+
+command_timeout = 1000
+add_newline = true
+
+# =============================================================================
+# Prompt Format
+# =============================================================================
+format = """
+$directory\
+$git_branch\
+$git_status\
+$fill\
+$cmd_duration\
+$line_break\
+$character"""
+
+# =============================================================================
+# Catppuccin Mocha Palette
+# =============================================================================
+palette = "catppuccin_mocha"
+
+[palettes.catppuccin_mocha]
+rosewater = "#f5e0dc"
+flamingo = "#f2cdcd"
+pink = "#f5c2e7"
+mauve = "#cba6f7"
+red = "#f38ba8"
+maroon = "#eba0ac"
+peach = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+teal = "#94e2d5"
+sky = "#89dceb"
+sapphire = "#74c7ec"
+blue = "#89b4fa"
+lavender = "#b4befe"
+text = "#cdd6f4"
+subtext1 = "#bac2de"
+subtext0 = "#a6adc8"
+overlay2 = "#9399b2"
+overlay1 = "#7f849c"
+overlay0 = "#6c7086"
+surface2 = "#585b70"
+surface1 = "#45475a"
+surface0 = "#313244"
+base = "#1e1e2e"
+mantle = "#181825"
+crust = "#11111b"
+
+# =============================================================================
+# Components
+# =============================================================================
+[character]
+success_symbol = "[ ](blue bold)"
+error_symbol = "[ ](red bold)"
+
+[directory]
+format = "[](fg:surface0 bg:none)[$path]($style)[█](fg:surface0 bg:surface0)[](fg:blue bg:surface0)[ ](fg:surface0 bg:blue)[](fg:blue bg:none) "
+style = "fg:text bg:surface0 bold"
+truncation_length = 3
+truncate_to_repo = false
+read_only = " "
+read_only_style = "red"
+
+[fill]
+symbol = ' '
+
+[git_branch]
+symbol = " "
+format = "[](fg:surface0 bg:none)[$branch]($style)[](fg:surface0 bg:surface0)[](fg:green bg:surface0)[](fg:surface0 bg:green)[](fg:green bg:none) "
+style = "fg:text bg:surface0"
+
+[git_status]
+format = '([](fg:surface0 bg:none)[$all_status$ahead_behind]($style)[](fg:surface0 bg:surface0)[](fg:blue bg:surface0)[ ](fg:surface0 bg:blue)[](fg:blue bg:none) )'
+style = "fg:text bg:surface0"
+ahead = "\u21e1${count}"
+behind = "\u21e3${count}"
+diverged = "\u21d5\u21e1${ahead_count}\u21e3${behind_count}"
+up_to_date = " 󰄸 "
+conflicted = "=${count}"
+untracked = "?${count}"
+stashed = "*${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "\u00bb${count}"
+deleted = " ${count}"
+
+[git_commit]
+format = "[\\($hash\\)]($style) [\\($tag\\)]($style)"
+style = "green"
+
+[git_state]
+rebase = "REBASING"
+merge = "MERGING"
+revert = "REVERTING"
+cherry_pick = "CHERRY-PICKING"
+bisect = "BISECTING"
+am = "AM"
+am_or_rebase = "AM/REBASE"
+style = "yellow"
+format = '\\([$state( $progress_current/$progress_total)]($style)\\) '
+
+[cmd_duration]
+min_time = 1
+format = "[](fg:surface0 bg:none)[$duration]($style)[](fg:surface0 bg:surface0)[](fg:mauve bg:surface0)[󱑂 ](fg:surface0 bg:mauve)[](fg:mauve bg:none)"
+disabled = false
+style = "fg:text bg:surface0 bold"
+
+[line_break]
+disabled = false
+
+# Disabled modules
+[aws]
+disabled = true
+
+[gcloud]
+disabled = true
+
+[kubernetes]
+disabled = true

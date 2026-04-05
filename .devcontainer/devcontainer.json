@@ -4,10 +4,10 @@
   "workspaceFolder": "/workspaces/repositories",
   "workspaceMount": "source=${localWorkspaceFolder}/repositories,target=/workspaces/repositories,type=bind,consistency=cached",
   "mounts": [
-    "source=/Users/santiago/Documents/Dev/local-setup,target=/tmp/local-setup,type=bind,readonly"
+    "source=${localWorkspaceFolder}/.devcontainer/configs,target=/tmp/configs,type=bind,readonly"
   ],
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash && sudo apt-get update && sudo apt-get install -y zsh-autosuggestions zsh-syntax-highlighting fontconfig && curl -sS https://starship.rs/install.sh | sh -s -- -y && sudo mkdir -p /usr/share/fonts/jetbrains-mono && curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/download/v3.1.1/JetBrainsMono.tar.xz | sudo tar -xJf - -C /usr/share/fonts/jetbrains-mono && sudo fc-cache -fv && cp /tmp/local-setup/zsh/.zshrc ~/.zshrc && mkdir -p ~/.config && cp /tmp/local-setup/starship/starship.toml ~/.config/starship.toml && cp /tmp/local-setup/vim/.vimrc ~/.vimrc && mkdir -p ~/.claude && cp /tmp/local-setup/claude-code/settings.json ~/.claude/settings.json && cp /tmp/local-setup/claude-code/statusline.sh ~/.claude/statusline.sh && cp /tmp/local-setup/claude-code/keybindings.json ~/.claude/keybindings.json"
+  "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash && sudo apt-get update && sudo apt-get install -y zsh-autosuggestions zsh-syntax-highlighting fontconfig && curl -sS https://starship.rs/install.sh | sh -s -- -y && sudo mkdir -p /usr/share/fonts/jetbrains-mono && curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/download/v3.1.1/JetBrainsMono.tar.xz | sudo tar -xJf - -C /usr/share/fonts/jetbrains-mono && sudo fc-cache -fv && cp /tmp/configs/zsh/.zshrc ~/.zshrc && mkdir -p ~/.config && cp /tmp/configs/starship/starship.toml ~/.config/starship.toml && cp /tmp/configs/vim/.vimrc ~/.vimrc && mkdir -p ~/.claude && cp /tmp/configs/claude-code/settings.json ~/.claude/settings.json && cp /tmp/configs/claude-code/statusline.sh ~/.claude/statusline.sh && cp /tmp/configs/claude-code/keybindings.json ~/.claude/keybindings.json"
 }
