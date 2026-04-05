@@ -71,16 +71,48 @@ fi
 cost=$(echo "$input" | jq -r '.cost.total_cost_usd // 0')
 cost_fmt=$(awk "BEGIN { printf \"\$%.4f\", $cost }")
 
+# --- Rate limits (5h session window) ---
+five_h=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
+five_h_resets=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
+if [ -n "$five_h" ]; then
+  five_h_int=$(printf '%.0f' "$five_h")
+  if [ -n "$five_h_resets" ] && [ "$five_h_resets" != "null" ]; then
+    remaining=$(( five_h_resets - $(date +%s) ))
+    if [ "$remaining" -gt 0 ]; then
+      rem_h=$(( remaining / 3600 ))
+      rem_m=$(( (remaining % 3600) / 60 ))
+      five_h_fmt="${five_h_int}% 5h (${rem_h}h${rem_m}m)"
+    else
+      five_h_fmt="${five_h_int}% 5h"
+    fi
+  else
+    five_h_fmt="${five_h_int}% 5h"
+  fi
+
+  # Color based on usage
+  if [ "$five_h_int" -ge 80 ]; then
+    FIVE_H_COLOR="$PEACH"
+  elif [ "$five_h_int" -ge 50 ]; then
+    FIVE_H_COLOR="$YELLOW"
+  else
+    FIVE_H_COLOR="$GREEN"
+  fi
+else
+  five_h_fmt="--% 5h"
+  FIVE_H_COLOR="$OVERLAY"
+fi
+
 # --- Timestamp ---
 timestamp=$(date +%H:%M:%S)
 
 # --- Assemble status line ---
-# Order: folder, branch, model, context usage, token usage, cost, time
+# Order: folder, branch, model, context usage, 5h usage, token usage, cost, time
 status=""
 status+="${BLUE}${display_dir}${RESET}"
 [ -n "$branch" ] && status+=" ${OVERLAY}|${RESET} ${GREEN}${branch}${RESET}"
 status+=" ${OVERLAY}|${RESET} ${MAUVE}${model}${RESET}"
 status+=" ${OVERLAY}|${RESET} ${CTX_COLOR}${ctx_used}% ctx${RESET}"
+status+=" ${OVERLAY}|${RESET} ${FIVE_H_COLOR}${five_h_fmt}${RESET}"
 status+=" ${OVERLAY}|${RESET} ${YELLOW}${token_fmt} tokens${RESET}"
 status+=" ${OVERLAY}|${RESET} ${PEACH}${cost_fmt}${RESET}"
 status+=" ${OVERLAY}|${RESET} ${TEAL}${timestamp}${RESET}"
