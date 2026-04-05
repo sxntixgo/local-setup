@@ -6,7 +6,7 @@ Personal dev environment config for running Claude Code in a VS Code dev contain
 
 | Directory | Config |
 |-----------|--------|
-| `.devcontainer/` | Dockerfile (Ubuntu 24.04) + devcontainer.json |
+| `.devcontainer/` | devcontainer.json + embedded configs copied into the container at setup |
 | `claude-code/` | Status line, keybindings, settings |
 | `ghostty/` | Terminal config |
 | `iterm2/` | Color profile |
@@ -17,7 +17,7 @@ Personal dev environment config for running Claude Code in a VS Code dev contain
 
 ## Stack
 
-- **Container:** Ubuntu 24.04 with Node.js 22, Python 3.12, Go 1.22
+- **Container:** Ubuntu 24.04 (base image) + `gh` and Claude Code installed via `postCreateCommand`
 - **Theme:** Catppuccin Mocha everywhere
 - **Font:** JetBrains Mono Nerd Font
 - **Shell:** Zsh + Starship prompt
@@ -26,14 +26,25 @@ Personal dev environment config for running Claude Code in a VS Code dev contain
 
 ## Usage
 
-1. Clone the repo
-2. Open in VS Code
-3. Reopen in Container (Cmd+Shift+P > "Dev Containers: Reopen in Container")
+The dev container expects a sibling folder layout on your machine:
 
-The container mounts `~/Documents/Dev/container-work` to `/workspace`.
+```
+~/Documents/Dev/claude-container/
+├── .devcontainer/          # copy of this repo's .devcontainer/
+└── repositories/           # your working repos (bind-mounted into the container)
+```
+
+1. Create `~/Documents/Dev/claude-container/repositories/`
+2. Copy `.devcontainer/` from this repo into `~/Documents/Dev/claude-container/.devcontainer/`
+3. Open `~/Documents/Dev/claude-container` in VS Code
+4. Reopen in Container (Cmd+Shift+P > "Dev Containers: Reopen in Container")
+
+The container opens to `/workspaces/repositories`, which is bind-mounted from `~/Documents/Dev/claude-container/repositories` so your clones persist across container rebuilds.
+
+For applying the host-side configs (iTerm2, Ghostty, VS Code, etc.) on a fresh Mac, see [INSTALL.md](INSTALL.md).
 
 ## Notes
 
 - Copilot is disabled globally
-- Image paste in the container terminal is handled by the `terminal-paste-image` extension
 - Shift+Enter for newlines in Claude Code is pre-configured via `keybindings.json`
+- Configs are duplicated in `.devcontainer/configs/` so the container is self-contained and doesn't need to reference paths outside `${localWorkspaceFolder}`
