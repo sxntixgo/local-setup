@@ -7,7 +7,8 @@
     "source=${localWorkspaceFolder}/.devcontainer/configs,target=/tmp/configs,type=bind,readonly"
   ],
   "features": {
-    "ghcr.io/devcontainers/features/github-cli:1": {}
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/python:1": {}
   },
-  "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash && sudo apt-get update && sudo apt-get install -y zsh-autosuggestions zsh-syntax-highlighting fontconfig && curl -sS https://starship.rs/install.sh | sh -s -- -y && sudo mkdir -p /usr/share/fonts/jetbrains-mono && curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/download/v3.1.1/JetBrainsMono.tar.xz | sudo tar -xJf - -C /usr/share/fonts/jetbrains-mono && sudo fc-cache -fv && cp /tmp/configs/zsh/.zshrc ~/.zshrc && mkdir -p ~/.config && cp /tmp/configs/starship/starship.toml ~/.config/starship.toml && cp /tmp/configs/vim/.vimrc ~/.vimrc && mkdir -p ~/.claude && cp /tmp/configs/claude-code/settings.json ~/.claude/settings.json && cp /tmp/configs/claude-code/statusline.sh ~/.claude/statusline.sh && cp /tmp/configs/claude-code/keybindings.json ~/.claude/keybindings.json"
+  "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash && sudo apt-get update && sudo apt-get install -y zsh-autosuggestions zsh-syntax-highlighting fontconfig && curl -fsSL https://github.com/starship/starship/releases/latest/download/starship-x86_64-unknown-linux-gnu.tar.gz | sudo tar -xzf - -C /usr/local/bin && sudo mkdir -p /usr/share/fonts/jetbrains-mono && curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/download/v3.1.1/JetBrainsMono.tar.xz | sudo tar -xJf - -C /usr/share/fonts/jetbrains-mono && sudo fc-cache -fv && cp /tmp/configs/zsh/.zshrc ~/.zshrc && mkdir -p ~/.config && cp /tmp/configs/starship/starship.toml ~/.config/starship.toml && cp /tmp/configs/vim/.vimrc ~/.vimrc && mkdir -p ~/.claude && cp /tmp/configs/claude-code/settings.json ~/.claude/settings.json && cp /tmp/configs/claude-code/statusline.sh ~/.claude/statusline.sh && cp /tmp/configs/claude-code/keybindings.json ~/.claude/keybindings.json"
 }
