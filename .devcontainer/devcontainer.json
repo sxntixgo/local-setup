@@ -1,7 +1,7 @@
 {
   "name": "Claude Code",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-  "runArgs": ["--name", "${localWorkspaceFolderBasename}"],
+  "runArgs": ["--name", "${localWorkspaceFolderBasename}-${devcontainerId}"],
   "workspaceFolder": "/workspaces/repositories",
   "workspaceMount": "source=${localWorkspaceFolder}/repositories,target=/workspaces/repositories,type=bind,consistency=cached",
   "mounts": [
