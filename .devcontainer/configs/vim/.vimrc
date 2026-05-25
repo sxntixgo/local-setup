@@ -10,6 +10,11 @@ set nocompatible
 filetype plugin indent on
 syntax on
 
+" Modelines have been used as a code-execution vector; opening a hostile file
+" should never run Vim commands embedded in that file.
+set nomodeline
+set modelines=0
+
 " Line numbers (hybrid: relative + absolute on current line)
 set number
 set relativenumber
