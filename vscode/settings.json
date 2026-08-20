@@ -31,12 +31,17 @@
   "editor.cursorSmoothCaretAnimation": "on",
   "editor.smoothScrolling": true,
 
+  // Breathing room between the last line and the bottom status bar
+  "editor.padding.bottom": 12,
+
   // ==========================================================================
   // Terminal Configuration
   // ==========================================================================
-  // Terminal opens in the right side panel
-  "terminal.integrated.defaultLocation": "view",
-  "workbench.panel.defaultLocation": "right",
+  // Terminals open as editor tabs (in the editor area), not in the bottom panel
+  "terminal.integrated.defaultLocation": "editor",
+
+  // Every terminal starts in the home directory, not the workspace folder
+  "terminal.integrated.cwd": "${userHome}",
 
   // Default shell
   "terminal.integrated.defaultProfile.osx": "zsh",
@@ -52,14 +57,11 @@
   },
 
   // ==========================================================================
-  // Copilot - Disabled
+  // Chat UI - Disabled (Copilot is uninstalled separately; see INSTALL.md)
   // ==========================================================================
-  "github.copilot.enable": {
-    "*": false
-  },
-  "github.copilot.editor.enableAutoCompletions": false,
-  "github.copilot.chat.enabled": false,
   "chat.commandCenter.enabled": false,
+  "chat.agent.enabled": false,
+  "chat.disableAIFeatures": true,
 
   // ==========================================================================
   // Files & Formatting
@@ -85,10 +87,14 @@
   // ==========================================================================
   // Workbench
   // ==========================================================================
+  // Layout: file explorer (left) | editor. No editor tab bar, no bottom panel
+  // (terminals live in the editor area; see Terminal Configuration above).
   "workbench.startupEditor": "none",
   "workbench.editor.enablePreview": true,
+  "workbench.editor.showTabs": "none",
   "workbench.sideBar.location": "left",
   "workbench.tree.indent": 16,
+  "explorer.confirmDragAndDrop": false,
 
   // ==========================================================================
   // Telemetry - Disabled

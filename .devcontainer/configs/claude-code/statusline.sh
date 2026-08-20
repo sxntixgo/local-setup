@@ -105,8 +105,16 @@ fi
 # --- Timestamp ---
 timestamp=$(date +%H:%M:%S)
 
+# --- Conversation (session) id ---
+session_id=$(echo "$input" | jq -r '.session_id // empty')
+if [ -z "$session_id" ]; then
+  transcript=$(echo "$input" | jq -r '.transcript_path // empty')
+  [ -n "$transcript" ] && session_id=$(basename "$transcript" .jsonl)
+fi
+
 # --- Assemble status line ---
-# Order: folder, branch, model, context usage, 5h usage, token usage, cost, time
+# Line 1: folder, branch, model, context usage, 5h usage, token usage, cost, time
+# Line 2: conversation id
 status=""
 status+="${BLUE}${display_dir}${RESET}"
 [ -n "$branch" ] && status+=" ${OVERLAY}|${RESET} ${GREEN}${branch}${RESET}"
@@ -116,5 +124,7 @@ status+=" ${OVERLAY}|${RESET} ${FIVE_H_COLOR}${five_h_fmt}${RESET}"
 status+=" ${OVERLAY}|${RESET} ${YELLOW}${token_fmt} tokens${RESET}"
 status+=" ${OVERLAY}|${RESET} ${PEACH}${cost_fmt}${RESET}"
 status+=" ${OVERLAY}|${RESET} ${TEAL}${timestamp}${RESET}"
+
+[ -n "$session_id" ] && status+="\n${OVERLAY}conversation ${RESET}${TEXT}${session_id}${RESET}"
 
 printf '%b\n' "$status"

@@ -51,6 +51,10 @@ cp ghostty/config ~/.config/ghostty/config
 # macOS paths
 cp vscode/settings.json "$HOME/Library/Application Support/Code/User/settings.json"
 cp vscode/keybindings.json "$HOME/Library/Application Support/Code/User/keybindings.json"
+
+# Uninstall Copilot (shipped as built-in in recent VS Code versions, so --force is required)
+code --uninstall-extension GitHub.copilot --force
+code --uninstall-extension GitHub.copilot-chat --force
 ```
 
 ## Vim

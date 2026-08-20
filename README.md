@@ -45,6 +45,9 @@ For applying the host-side configs (iTerm2, Ghostty, VS Code, etc.) on a fresh M
 
 ## Notes
 
-- Copilot is disabled globally
+- Copilot is uninstalled (see `INSTALL.md`)
 - Shift+Enter for newlines in Claude Code is pre-configured via `keybindings.json`
+- VS Code layout is file explorer | editor: no editor tab bar, no bottom panel. Terminals open as editor tabs and start in `$HOME`
+- VS Code chords: `home home` opens a new terminal in the editor area, `pageup pageup` hides/shows the file explorer
+- The Claude Code status line is two lines: metrics on the first, conversation id on the second
 - Configs are duplicated in `.devcontainer/configs/` so the container is self-contained and doesn't need to reference paths outside `${localWorkspaceFolder}`

@@ -1,10 +1,20 @@
 [
   // ==========================================================================
-  // Terminal Toggle - Double Home key
+  // New Terminal - Double Home key
+  // Opens a new terminal as an editor tab in the main editor area
   // ==========================================================================
   {
     "key": "home home",
-    "command": "workbench.action.terminal.toggleTerminal"
+    "command": "workbench.action.createTerminalEditor"
+  },
+
+  // ==========================================================================
+  // Explorer Toggle - Double PageUp
+  // Hides/shows the side bar, leaving the editor area full width
+  // ==========================================================================
+  {
+    "key": "pageup pageup",
+    "command": "workbench.action.toggleSidebarVisibility"
   },
 
   // ==========================================================================
