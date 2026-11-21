@@ -15,6 +15,8 @@
   "editor.fontWeight": "400",
   "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
   "terminal.integrated.fontSize": 14,
+  // Adds space between terminal rows, including below the last line
+  "terminal.integrated.lineHeight": 1.2,
 
   // ==========================================================================
   // Editor Settings
@@ -99,5 +101,12 @@
   // ==========================================================================
   // Telemetry - Disabled
   // ==========================================================================
-  "telemetry.telemetryLevel": "off"
+  "telemetry.telemetryLevel": "off",
+
+  // ==========================================================================
+  // Dev Containers
+  // ==========================================================================
+  // Absolute path so the extension finds the CLI even when VS Code is
+  // launched from the Dock without ~/.docker/bin on its PATH
+  "dev.containers.dockerPath": "/Applications/Docker.app/Contents/Resources/bin/docker"
 }

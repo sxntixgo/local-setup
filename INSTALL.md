@@ -55,7 +55,18 @@ cp vscode/keybindings.json "$HOME/Library/Application Support/Code/User/keybindi
 # Uninstall Copilot (shipped as built-in in recent VS Code versions, so --force is required)
 code --uninstall-extension GitHub.copilot --force
 code --uninstall-extension GitHub.copilot-chat --force
+
+# Catppuccin Mocha color theme and file icons (settings.json selects both)
+code --install-extension Catppuccin.catppuccin-vsc
+code --install-extension Catppuccin.catppuccin-vsc-icons
+
+# Dev Containers
+code --install-extension ms-vscode-remote.remote-containers
 ```
+
+With no editor tab bar, switch between open files and terminals from the
+**Open Editors** view. It's hidden by default and lives in VS Code's UI state,
+not `settings.json`: right-click the **EXPLORER** header and tick **Open Editors**.
 
 ## Vim
 
@@ -64,6 +75,26 @@ cp vim/.vimrc ~/.vimrc
 ```
 
 Requires a terminal with true color support and a Nerd Font installed.
+
+## Fast CLI tools
+
+Claude Code prefers these over the BSD userland macOS ships. See
+`claude-code/CLAUDE.md` for what gets used when.
+
+```bash
+# Structural search, Python runner, tabular queries
+brew install ast-grep uv duckdb
+
+# GNU userland — .zshrc puts these ahead of BSD only when Claude Code is running
+brew install coreutils gnu-sed gawk findutils
+
+# Text/file utilities
+brew install sd fd hyperfine tokei jq
+```
+
+`ripgrep` is not in the list on purpose: Claude Code embeds its own copy and
+invokes it directly, and also shadows Bash `grep` with ugrep and `find` with
+bfs. Installing `rg` yourself is only useful for your own interactive use.
 
 ## Claude Code
 
@@ -76,9 +107,13 @@ mkdir -p ~/.claude
 cp claude-code/settings.json ~/.claude/settings.json
 cp claude-code/statusline.sh ~/.claude/statusline.sh
 cp claude-code/keybindings.json ~/.claude/keybindings.json
+cp claude-code/CLAUDE.md ~/.claude/CLAUDE.md
 ```
 
 Run `/terminal-setup` inside Claude Code if Shift+Enter doesn't work in your terminal.
+
+Verify the search backend with `claude doctor` — it prints
+`Search: OK (bundled)` when the embedded ripgrep is healthy.
 
 ## Dev Container
 

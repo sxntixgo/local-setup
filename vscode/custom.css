@@ -1,0 +1,15 @@
+/* ==========================================================================
+   Custom workbench CSS
+   Loaded by the "Custom CSS and JS Loader" extension (be5invis.vscode-custom-css)
+   via the vscode_custom_css.imports setting.
+
+   VS Code exposes no padding setting for the integrated terminal, so this
+   overrides the workbench rule directly:
+     .terminal-editor .terminal-outer-container { height: 100% }
+   ========================================================================== */
+
+/* Gap between a terminal opened in the editor area and the status bar */
+.monaco-workbench .terminal-editor .terminal-outer-container {
+  box-sizing: border-box;
+  padding-bottom: 12px;
+}

@@ -96,33 +96,60 @@ alias gb='git branch'
 alias glog='git log --oneline --graph --decorate'
 
 # bat (if installed)
-if command -v bat &> /dev/null; then
-  alias cat='bat --style=plain'
-elif command -v batcat &> /dev/null; then
-  alias bat='batcat'
-  alias cat='batcat --style=plain'
+#
+# Skipped under Claude Code. Its Bash tool captures this file's aliases into a
+# shell snapshot and replays them on every command, so aliasing `cat` to a
+# syntax highlighter taxes every file read the agent does. Measured on a
+# 58k-line file: cat ~4ms/call, bat --style=plain ~78ms/call (18x).
+if [[ -z "${CLAUDECODE:-}" ]]; then
+  if command -v bat &> /dev/null; then
+    alias cat='bat --style=plain'
+  elif command -v batcat &> /dev/null; then
+    alias bat='batcat'
+    alias cat='batcat --style=plain'
+  fi
 fi
 
 # Claude Code
 alias claude="$HOME/.local/bin/claude"
 
 # =============================================================================
-# Plugins (loaded via Homebrew on macOS, apt on Linux)
+# GNU userland for Claude Code
 # =============================================================================
-# macOS (Homebrew)
-if [[ -f "$(brew --prefix 2>/dev/null)/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
-  source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-  source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-# Linux (apt)
-elif [[ -f "/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
-  source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-  source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# macOS ships BSD sed/awk/sort. Their flags differ from the GNU forms most
+# snippets assume (`sed -i` needs an argument, no `\+`, no `sort --parallel`),
+# which costs the agent a retry every time it guesses GNU syntax. Put the GNU
+# builds first *only* for Claude Code, so the interactive shell keeps stock BSD
+# behaviour and nothing you type by hand changes meaning.
+if [[ -n "${CLAUDECODE:-}" ]]; then
+  for _gnu in coreutils gnu-sed gawk findutils; do
+    _gnubin="$(brew --prefix 2>/dev/null)/opt/${_gnu}/libexec/gnubin"
+    [[ -d "$_gnubin" ]] && export PATH="$_gnubin:$PATH"
+  done
+  unset _gnu _gnubin
 fi
 
 # =============================================================================
-# Starship Prompt
+# Plugins (loaded via Homebrew on macOS, apt on Linux)
 # =============================================================================
-eval "$(starship init zsh)"
+# Interactive-only: line editing widgets and the prompt are pure UI, and
+# sourcing them costs startup time in every non-interactive shell.
+if [[ -o interactive ]]; then
+  # macOS (Homebrew)
+  if [[ -f "$(brew --prefix 2>/dev/null)/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+    source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+    source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+  # Linux (apt)
+  elif [[ -f "/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+    source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+    source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+  fi
+
+  # =============================================================================
+  # Starship Prompt
+  # =============================================================================
+  eval "$(starship init zsh)"
+fi
 
 # =============================================================================
 # Colored man pages

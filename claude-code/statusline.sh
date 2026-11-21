@@ -67,43 +67,56 @@ else
   CTX_COLOR="$GREEN"
 fi
 
-# --- Cost ---
-cost=$(echo "$input" | jq -r '.cost.total_cost_usd // 0')
-cost_fmt=$(awk "BEGIN { printf \"\$%.4f\", $cost }")
+# --- Rate limit windows ---
+# format_window <json key> <label>: sets win_fmt and WIN_COLOR for one of the
+# subscription usage windows (.rate_limits.*). Both keys are absent for API-key,
+# Bedrock and Vertex auth, and while a window's resets_at has passed.
+format_window() {
+  local key="$1" label="$2"
+  local pct pct_int resets remaining rem_d rem_h rem_m
 
-# --- Rate limits (5h session window) ---
-five_h=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
-five_h_resets=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
-if [ -n "$five_h" ]; then
-  five_h_int=$(printf '%.0f' "$five_h")
-  if [ -n "$five_h_resets" ] && [ "$five_h_resets" != "null" ]; then
-    remaining=$(( five_h_resets - $(date +%s) ))
+  pct=$(echo "$input" | jq -r ".rate_limits.${key}.used_percentage // empty")
+  if [ -z "$pct" ]; then
+    win_fmt="--% ${label}"
+    WIN_COLOR="$OVERLAY"
+    return
+  fi
+
+  pct_int=$(printf '%.0f' "$pct")
+  win_fmt="${pct_int}% ${label}"
+
+  resets=$(echo "$input" | jq -r ".rate_limits.${key}.resets_at // empty")
+  if [ -n "$resets" ]; then
+    remaining=$(( resets - $(date +%s) ))
     if [ "$remaining" -gt 0 ]; then
-      rem_h=$(( remaining / 3600 ))
+      rem_d=$(( remaining / 86400 ))
+      rem_h=$(( (remaining % 86400) / 3600 ))
       rem_m=$(( (remaining % 3600) / 60 ))
-      five_h_fmt="${five_h_int}% 5h (${rem_h}h${rem_m}m)"
-    else
-      five_h_fmt="${five_h_int}% 5h"
+      if [ "$rem_d" -gt 0 ]; then
+        win_fmt+=" (${rem_d}d${rem_h}h)"
+      else
+        win_fmt+=" (${rem_h}h${rem_m}m)"
+      fi
     fi
-  else
-    five_h_fmt="${five_h_int}% 5h"
   fi
 
   # Color based on usage
-  if [ "$five_h_int" -ge 80 ]; then
-    FIVE_H_COLOR="$PEACH"
-  elif [ "$five_h_int" -ge 50 ]; then
-    FIVE_H_COLOR="$YELLOW"
+  if [ "$pct_int" -ge 80 ]; then
+    WIN_COLOR="$PEACH"
+  elif [ "$pct_int" -ge 50 ]; then
+    WIN_COLOR="$YELLOW"
   else
-    FIVE_H_COLOR="$GREEN"
+    WIN_COLOR="$GREEN"
   fi
-else
-  five_h_fmt="--% 5h"
-  FIVE_H_COLOR="$OVERLAY"
-fi
+}
 
-# --- Timestamp ---
-timestamp=$(date +%H:%M:%S)
+format_window five_hour "5h"
+five_h_fmt="$win_fmt"
+FIVE_H_COLOR="$WIN_COLOR"
+
+format_window seven_day "7d"
+week_fmt="$win_fmt"
+WEEK_COLOR="$WIN_COLOR"
 
 # --- Conversation (session) id ---
 session_id=$(echo "$input" | jq -r '.session_id // empty')
@@ -112,19 +125,48 @@ if [ -z "$session_id" ]; then
   [ -n "$transcript" ] && session_id=$(basename "$transcript" .jsonl)
 fi
 
+# --- Remote control ---
+# Claude Code exports CLAUDE_CODE_BRIDGE_SESSION_ID into its own environment
+# while the Remote Control bridge is live and unsets it when the bridge stops,
+# so a child process like this one sees the current state. The per-session
+# registry mirrors the same field, as a fallback if the variable is stripped.
+remote_on=""
+if [ -n "$CLAUDE_CODE_BRIDGE_SESSION_ID" ]; then
+  remote_on=1
+elif [ -n "$session_id" ]; then
+  for state in "$HOME"/.claude/sessions/*.json; do
+    [ -f "$state" ] || continue
+    if jq -e --arg sid "$session_id" \
+      'select(.sessionId == $sid) | .bridgeSessionId // empty' "$state" >/dev/null 2>&1; then
+      remote_on=1
+      break
+    fi
+  done
+fi
+
+if [ -n "$remote_on" ]; then
+  remote_fmt="remote on"
+  REMOTE_COLOR="$TEAL"
+else
+  remote_fmt="remote off"
+  REMOTE_COLOR="$OVERLAY"
+fi
+
 # --- Assemble status line ---
-# Line 1: folder, branch, model, context usage, 5h usage, token usage, cost, time
-# Line 2: conversation id
+# Line 1: folder, branch, model, 5h + 7d usage, context usage, token usage
+# Line 2: conversation id, remote control state
 status=""
 status+="${BLUE}${display_dir}${RESET}"
 [ -n "$branch" ] && status+=" ${OVERLAY}|${RESET} ${GREEN}${branch}${RESET}"
 status+=" ${OVERLAY}|${RESET} ${MAUVE}${model}${RESET}"
-status+=" ${OVERLAY}|${RESET} ${CTX_COLOR}${ctx_used}% ctx${RESET}"
 status+=" ${OVERLAY}|${RESET} ${FIVE_H_COLOR}${five_h_fmt}${RESET}"
+status+=" ${OVERLAY}|${RESET} ${WEEK_COLOR}${week_fmt}${RESET}"
+status+=" ${OVERLAY}|${RESET} ${CTX_COLOR}${ctx_used}% ctx${RESET}"
 status+=" ${OVERLAY}|${RESET} ${YELLOW}${token_fmt} tokens${RESET}"
-status+=" ${OVERLAY}|${RESET} ${PEACH}${cost_fmt}${RESET}"
-status+=" ${OVERLAY}|${RESET} ${TEAL}${timestamp}${RESET}"
 
-[ -n "$session_id" ] && status+="\n${OVERLAY}conversation ${RESET}${TEXT}${session_id}${RESET}"
+line2=""
+[ -n "$session_id" ] && line2+="${OVERLAY}conversation ${RESET}${TEXT}${session_id}${RESET} ${OVERLAY}|${RESET} "
+line2+="${REMOTE_COLOR}${remote_fmt}${RESET}"
+status+="\n${line2}"
 
 printf '%b\n' "$status"
