@@ -1,6 +1,6 @@
 # Installation Guide
 
-Instructions for applying each config outside the dev container (e.g., on a fresh Mac).
+Instructions for applying each config on the Mac (e.g., a fresh install).
 
 ## Font
 
@@ -115,6 +115,6 @@ Run `/terminal-setup` inside Claude Code if Shift+Enter doesn't work in your ter
 Verify the search backend with `claude doctor` — it prints
 `Search: OK (bundled)` when the embedded ripgrep is healthy.
 
-## Dev Container
+## Dev Containers
 
-No manual install needed. Open the repo in VS Code and select "Reopen in Container".
+See the `devcontainer` repo (`~/Dev/devcontainer`) and `homestack` (`bin/dev`, `.devcontainer/`).
