@@ -15,6 +15,7 @@ read-only from `~/Dev/devcontainer`.
 | `starship/` | Prompt config |
 | `vim/` | Plugin-free .vimrc with custom statusline |
 | `vscode/` | Settings + keybindings |
+| `yazi/` | File manager: Catppuccin theme styled like the Starship prompt, starship + git plugins |
 | `zsh/` | Shell config (no oh-my-zsh) |
 
 ## Stack

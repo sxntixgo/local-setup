@@ -38,6 +38,17 @@ mkdir -p ~/.config/ghostty
 cp ghostty/config ~/.config/ghostty/config
 ```
 
+## Yazi
+
+```bash
+brew install yazi
+mkdir -p ~/.config/yazi
+cp yazi/theme.toml yazi/init.lua yazi/yazi.toml yazi/package.toml ~/.config/yazi/
+ya pkg install   # fetches the plugins pinned in package.toml (starship, git)
+```
+
+The header bar shows the first line of your Starship prompt, so Starship must be installed first.
+
 ## iTerm2
 
 1. Open iTerm2 > Settings > Profiles
